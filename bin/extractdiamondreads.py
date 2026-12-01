@@ -3,6 +3,7 @@
 import argparse
 import logging
 import subprocess
+import sys
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -31,21 +32,21 @@ def extract_reads_by_taxid(tsv_path, taxid, evalue, fastq_paths, single_end, pre
 
             parts = line.split('\t')
             if len(parts) < 3:
-                logger.warning(
-                    "Skipping malformed line %d in %s: expected at least 3 fields, got %d",
+                logger.error(
+                    "Malformed line %d in %s: expected at least 3 fields, got %d",
                     line_number, tsv_path, len(parts)
                 )
-                continue
+                sys.exit(1)
 
             current_taxid = parts[1]
             try:
                 current_evalue = float(parts[2])
             except ValueError:
-                logger.warning(
-                    "Skipping line %d in %s: could not parse e-value '%s' as a float",
+                logger.error(
+                    "Malformed line %d in %s: could not parse e-value '%s' as a float",
                     line_number, tsv_path, parts[2]
                 )
-                continue
+                sys.exit(1)
 
             if current_taxid == taxid and current_evalue < evalue:
                 out.write(parts[0] + "\n")

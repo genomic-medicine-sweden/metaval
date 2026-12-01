@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
-- `bin/extractdiamondreads.py`: harden DIAMOND TSV parsing against blank, short, or malformed lines (skip with a warning instead of crashing with an uncaught `IndexError`/`ValueError`).
+- `bin/extractdiamondreads.py`: harden DIAMOND TSV parsing against blank or malformed lines. Blank lines are skipped; a short or malformed line now logs a clear error and exits with status 1 instead of crashing with an uncaught `IndexError`/`ValueError`.
 
 ## v1.0.0 - [2026-11-02]
 
