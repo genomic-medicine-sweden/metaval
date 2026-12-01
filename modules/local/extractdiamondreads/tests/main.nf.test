@@ -1,0 +1,68 @@
+nextflow_process {
+
+    name "Test Process EXTRACTDIAMONDREADS"
+    script "../main.nf"
+    process "EXTRACTDIAMONDREADS"
+    tag "modules"
+    tag "modules_local"
+    tag "extractdiamondreads"
+
+    test("single-end - diamond tsv - well-formed") {
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                def diamond_test_data = params.pipelines_testdata_base_path + 'testdata/'
+                input[0] = 11320
+                input[1] = 0.001
+                input[2] = [
+                    [ id:'test', single_end:true ],
+                    file(diamond_test_data + 'SRR13439790_diamond.diamond.tsv', checkIfExists: true),
+                    file(diamond_test_data + 'SRR13439790.unmapped_1.fastq.gz', checkIfExists: true)
+                ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.extracted_diamond_reads[0][1].toString().endsWith('.fastq.gz') },
+                { assert process.out.versions_python.size() == 1 },
+                { assert process.out.versions_pigz.size() == 1 }
+            )
+        }
+    }
+
+    // Regression test for a bug where a short/malformed line in the DIAMOND TSV
+    // (fewer than 3 tab-separated fields, or a non-numeric e-value) raised an
+    // uncaught IndexError/ValueError and crashed the whole pipeline process.
+    // extract_reads_by_taxid should now log a clear error and exit 1 instead.
+    test("single-end - diamond tsv - malformed line fails with exit code 1") {
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                def diamond_test_data = params.pipelines_testdata_base_path + 'testdata/'
+                input[0] = 11320
+                input[1] = 0.001
+                input[2] = [
+                    [ id:'test', single_end:true ],
+                    file('modules/local/extractdiamondreads/tests/malformed_diamond.tsv', checkIfExists: true),
+                    file(diamond_test_data + 'SRR13439790.unmapped_1.fastq.gz', checkIfExists: true)
+                ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Malformed line 2') }
+            )
+        }
+    }
+}

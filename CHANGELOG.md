@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
-- Unit tests for `bin/extractdiamondreads.py` covering well-formed, blank, and malformed TSV lines (`bin/tests/test_extractdiamondreads.py`, run with `python3 -m unittest discover -s bin/tests`).
+- nf-test coverage for the `EXTRACTDIAMONDREADS` process (`modules/local/extractdiamondreads/tests/main.nf.test`), including a regression test asserting the process now fails with exit status 1 on a malformed DIAMOND TSV line.
 
 ## v1.0.0 - [2026-11-02]
 
