@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `bin/extractdiamondreads.py`: harden DIAMOND TSV parsing against blank or malformed lines. Blank lines are skipped; a short or malformed line now logs a clear error and exits with status 1 instead of crashing with an uncaught `IndexError`/`ValueError`.
 
+### `Added`
+
+- Unit tests for `bin/extractdiamondreads.py` covering well-formed, blank, and malformed TSV lines (`bin/tests/test_extractdiamondreads.py`, run with `python3 -m unittest discover -s bin/tests`).
+
 ## v1.0.0 - [2026-11-02]
 
 Initial release of genomic-medicine-sweden/metaval, created with the [nf-core](https://nf-co.re/) template.
