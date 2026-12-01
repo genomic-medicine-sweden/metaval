@@ -51,7 +51,7 @@ nextflow_process {
                 input[1] = 0.001
                 input[2] = [
                     [ id:'test', single_end:true ],
-                    file('modules/local/extractdiamondreads/tests/malformed_diamond.tsv', checkIfExists: true),
+                    file("${projectDir}/modules/local/extractdiamondreads/tests/malformed_diamond.tsv", checkIfExists: true),
                     file(diamond_test_data + 'SRR13439790.unmapped_1.fastq.gz', checkIfExists: true)
                 ]
                 """
