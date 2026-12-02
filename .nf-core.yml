@@ -18,7 +18,7 @@ lint:
     - assets/email_template.txt
     - docs/README.md
     - docs/usage.md
-    - viral_pathogen_list.csv
+    - assets/viral_pathogen_list.csv
     - README.md
   included_configs: false
   multiqc_config:
