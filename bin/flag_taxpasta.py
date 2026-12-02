@@ -12,6 +12,7 @@ import re
 import pandas as pd
 
 META_COLS = ["taxonomy_id", "name", "rank", "lineage"]
+ID_COLS = ["taxonomy_id", "name"]
 REQ_COLS = {"taxonomy_id", "name"}
 
 
@@ -121,9 +122,19 @@ def build_output(
         return out[META_COLS + [sample_label]]
 
     ntc_slice = ntc_df[META_COLS + [ntc_col]].rename(columns={ntc_col: ntc_label})
-    merged = base.merge(ntc_slice, on=META_COLS, how="outer")
+    # Merge on the identifying columns only (taxonomy_id, name). rank/lineage
+    # are metadata that can differ slightly between the sample and NTC files
+    # for the same taxon (e.g. inconsistent NaN handling or classifier
+    # metadata); merging on them too would silently split one taxon into two
+    # rows instead of comparing read counts.
+    merged = base.merge(ntc_slice, on=ID_COLS, how="outer", suffixes=("", "_ntc"))
     merged[sample_col] = merged[sample_col].fillna(0).astype(int)
     merged[ntc_label] = merged[ntc_label].fillna(0).astype(int)
+    # Resolve rank/lineage by coalescing: prefer the sample's value, falling
+    # back to the NTC's value when the sample is missing it.
+    for col in ("rank", "lineage"):
+        merged[col] = merged[col].where(merged[col].fillna("") != "", merged[f"{col}_ntc"])
+        merged = merged.drop(columns=[f"{col}_ntc"])
     merged[["rank", "lineage"]] = merged[["rank", "lineage"]].fillna("")
 
     merged = merged.loc[(merged[sample_col] > 0) | (merged[ntc_label] > 0)].copy()

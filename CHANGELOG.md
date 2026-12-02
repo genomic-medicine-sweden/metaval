@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### `Fixed`
+
+- Fixed `bin/flag_taxpasta.py` merging sample and NTC taxpasta tables on `rank`/`lineage` in addition to `taxonomy_id`/`name`, which could split a single taxon into two rows and mask NTC contamination when those metadata fields differed slightly between files. The merge now uses `taxonomy_id`/`name` only, and `rank`/`lineage` are coalesced afterwards.
+
 ## v1.0.0 - [2026-11-02]
 
 Initial release of genomic-medicine-sweden/metaval, created with the [nf-core](https://nf-co.re/) template.
