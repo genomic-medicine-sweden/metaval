@@ -1010,7 +1010,7 @@
                     "igvreports": "0.1.0"
                 },
                 "MEDAKA": {
-                    "medaka": "2.0.1",
+                    "medaka": "2.2.2",
                     "seqkit": "2.9.0"
                 },
                 "METAVAL_REPORT": {
