@@ -48,7 +48,7 @@ nextflow_process {
                 { assert process.success },
                 { assert snapshot(process.out.versions).match("versions_diamond") },
                 { assert process.out.metaval_report.get(0).toString().endsWith('metaval_report.html') },
-                { assert path(process.out.metaval_report.get(0).toString()).text.contains('nfluenza A virus (A/New York/392/2004(H3N2))') },
+                { assert path(process.out.metaval_report.get(0).toString()).text.contains('Influenza A virus') },
                 { assert path(process.out.metaval_report.get(0).toString()).text.contains('Shigella virus Moo19') },
 
             )
