@@ -38,110 +38,60 @@ function advanceAlignmentCoord(start, segment, step) {
   };
 }
 
-// BLASTX query previews use the standard genetic code unless alternate
-// translation tables are added to the report metadata later.
-const STANDARD_GENETIC_CODE = {
-  TTT: "F",
-  TTC: "F",
-  TTA: "L",
-  TTG: "L",
-  TCT: "S",
-  TCC: "S",
-  TCA: "S",
-  TCG: "S",
-  TAT: "Y",
-  TAC: "Y",
-  TAA: "*",
-  TAG: "*",
-  TGT: "C",
-  TGC: "C",
-  TGA: "*",
-  TGG: "W",
-  CTT: "L",
-  CTC: "L",
-  CTA: "L",
-  CTG: "L",
-  CCT: "P",
-  CCC: "P",
-  CCA: "P",
-  CCG: "P",
-  CAT: "H",
-  CAC: "H",
-  CAA: "Q",
-  CAG: "Q",
-  CGT: "R",
-  CGC: "R",
-  CGA: "R",
-  CGG: "R",
-  ATT: "I",
-  ATC: "I",
-  ATA: "I",
-  ATG: "M",
-  ACT: "T",
-  ACC: "T",
-  ACA: "T",
-  ACG: "T",
-  AAT: "N",
-  AAC: "N",
-  AAA: "K",
-  AAG: "K",
-  AGT: "S",
-  AGC: "S",
-  AGA: "R",
-  AGG: "R",
-  GTT: "V",
-  GTC: "V",
-  GTA: "V",
-  GTG: "V",
-  GCT: "A",
-  GCC: "A",
-  GCA: "A",
-  GCG: "A",
-  GAT: "D",
-  GAC: "D",
-  GAA: "E",
-  GAG: "E",
-  GGT: "G",
-  GGC: "G",
-  GGA: "G",
-  GGG: "G",
-};
-function translateCodon(codon, geneticCode = STANDARD_GENETIC_CODE) {
-  return geneticCode[codon] || "X";
-}
+function reconstructBlastxAlignment(query, subject, btop, length) {
+  let queryCursor = 0;
+  let subjectCursor = 0;
+  let queryAligned = "";
+  let subjectAligned = "";
+  const operations = String(btop).match(/\d+|[A-Z*\-]{2}/g) || [];
+  if (operations.join("") !== String(btop) || !operations.length) {
+    throw new Error("Invalid BTOP operations");
+  }
 
-function translateBlastxQuery(sequence) {
-  const cleaned = String(sequence || "")
-    .toUpperCase()
-    .replace(/\s+/g, "");
-  let translated = "";
-  let codon = "";
-
-  for (const character of cleaned) {
-    if (character === "-") {
-      if (codon.length === 0) {
-        translated += "-";
+  for (const operation of operations) {
+    if (/^\d+$/.test(operation)) {
+      const count = Number(operation);
+      if (count > query.length - queryCursor || count > subject.length - subjectCursor) {
+        throw new Error("BTOP match exceeds sequence length");
       }
-      continue;
-    }
-    codon += character;
-    if (codon.length === 3) {
-      translated += translateCodon(codon);
-      codon = "";
+      const queryMatch = query.slice(queryCursor, queryCursor + count);
+      const subjectMatch = subject.slice(subjectCursor, subjectCursor + count);
+      if (queryMatch !== subjectMatch) {
+        throw new Error("BTOP match disagrees with sequences");
+      }
+      queryAligned += queryMatch;
+      subjectAligned += subjectMatch;
+      queryCursor += count;
+      subjectCursor += count;
+    } else {
+      const [queryResidue, subjectResidue] = operation;
+      if (queryResidue === "-" && subjectResidue === "-") {
+        throw new Error("Invalid BTOP gap");
+      }
+      if (queryResidue !== "-") {
+        if (query[queryCursor] !== queryResidue) {
+          throw new Error("BTOP query disagrees with sequence");
+        }
+        queryCursor += 1;
+      }
+      if (subjectResidue !== "-") {
+        if (subject[subjectCursor] !== subjectResidue) {
+          throw new Error("BTOP subject disagrees with sequence");
+        }
+        subjectCursor += 1;
+      }
+      queryAligned += queryResidue;
+      subjectAligned += subjectResidue;
     }
   }
 
-  return translated;
-}
-
-function isBlastxLikeAlignment(qseq, sseq) {
-  const query = String(qseq || "");
-  const subject = String(sseq || "");
-  if (!query || !subject) {
-    return false;
+  if (
+    queryCursor !== query.length || subjectCursor !== subject.length ||
+    queryAligned.length !== length || subjectAligned.length !== length
+  ) {
+    throw new Error("BTOP does not match alignment length");
   }
-  const aaLike = /^[A-Z*\-]+$/i.test(subject);
-  return aaLike && query.length > subject.length * 2;
+  return { query: queryAligned, subject: subjectAligned };
 }
 
 function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, width = 60) {
@@ -151,6 +101,7 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
   const queryNtEnd = Number(qend);
   const subjectStart = Number(sstart);
   const subjectEnd = Number(send);
+  const queryStep = queryNtEnd >= queryNtStart ? 1 : -1;
 
   if (!querySequence || !subjectSequence) {
     return '<div class="blast-align-empty">No translated alignment available for this hit.</div>';
@@ -161,14 +112,14 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
   const coordinateWidth = Math.max(
     String(subjectStart).length,
     String(subjectEnd).length,
-    String(Math.ceil(queryNtStart / 3)).length,
-    String(Math.ceil(queryNtEnd / 3)).length,
+    String(queryNtStart).length,
+    String(queryNtEnd).length,
     3,
   );
   const padLabel = (value) => String(value).padEnd(labelWidth, " ");
   const padCoordinate = (value) => String(value).padStart(coordinateWidth, " ");
   const lines = [`Query nt range: ${escapeHtml(`${queryNtStart}-${queryNtEnd}`)}`, ""];
-  let queryAaCursor = 1;
+  let queryNtCursor = queryNtStart;
   let subjectCursor = subjectStart;
   const maxLength = Math.max(querySequence.length, subjectSequence.length);
 
@@ -183,12 +134,15 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
         : " ";
     }).join("");
 
-    const queryRange = advanceAlignmentCoord(queryAaCursor, queryChunk, 1);
+    const queryRange = advanceAlignmentCoord(queryNtCursor, queryChunk, queryStep * 3);
+    const queryChunkEnd = /[^-]/.test(queryChunk)
+      ? queryRange.last + queryStep * 2
+      : queryNtCursor;
     const subjectRange = advanceAlignmentCoord(subjectCursor, subjectChunk, subjectStep);
 
     lines.push(
-      `${padLabel("Query")} ${padCoordinate(queryAaCursor)}  ${escapeHtml(queryChunk)}  ${padCoordinate(
-        queryRange.last,
+      `${padLabel("Query")} ${padCoordinate(queryNtCursor)}  ${escapeHtml(queryChunk)}  ${padCoordinate(
+        queryChunkEnd,
       )}`,
       `${padLabel("")} ${" ".repeat(coordinateWidth)}  ${escapeHtml(matchChunk)}`,
       `${padLabel("Sbjct")} ${padCoordinate(subjectCursor)}  ${escapeHtml(subjectChunk)}  ${padCoordinate(
@@ -196,7 +150,7 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
       )}`,
     );
 
-    queryAaCursor = queryRange.next;
+    queryNtCursor = queryRange.next;
     subjectCursor = subjectRange.next;
 
     if (offset + width < maxLength) {
@@ -207,8 +161,10 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
   return `<pre class="blast-align-pre">${lines.join("\n")}</pre>`;
 }
 
-function buildBlastAlignment(rowMap, width = 60) {
-  const qseq = String(rowMap.qseq || "");
+function buildBlastAlignment(rowMap, width = 60, alignmentType = "blastn") {
+  const qseq = String(
+    (alignmentType === "blastx" ? rowMap.qseq_translated : rowMap.qseq) || "",
+  );
   const sseq = String(rowMap.sseq || "");
   const qstart = Number(rowMap.qstart);
   const qend = Number(rowMap.qend);
@@ -226,8 +182,29 @@ function buildBlastAlignment(rowMap, width = 60) {
     return '<div class="blast-align-empty">No alignment sequence available for this hit.</div>';
   }
 
-  if (isBlastxLikeAlignment(qseq, sseq)) {
-    return buildProteinAlignment(translateBlastxQuery(qseq), sseq, qstart, qend, sstart, send, width);
+  if (alignmentType === "blastx") {
+    let queryAa = qseq;
+    let subjectAa = sseq;
+
+    if (rowMap.btop) {
+      try {
+        const aligned = reconstructBlastxAlignment(
+          queryAa, subjectAa, rowMap.btop, Number(rowMap.length),
+        );
+        queryAa = aligned.query;
+        subjectAa = aligned.subject;
+      } catch {
+        return '<div class="blast-align-empty">Alignment preview unavailable: traceback does not match the sequences.</div>';
+      }
+    } else if (
+      Number(rowMap.gapopen) > 0 ||
+      queryAa.length !== sseq.length ||
+      queryAa.length !== Number(rowMap.length)
+    ) {
+      return '<div class="blast-align-empty">Alignment preview requires BTOP output. Rerun BLASTX with btop included.</div>';
+    }
+
+    return buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, width);
   }
 
   const queryStep = qend >= qstart ? 1 : -1;
@@ -298,7 +275,7 @@ function renderDetailTable(headers, rows, options = {}) {
   const tableClass = options.coverage ? ' class="coverage-help"' : "";
   const headerKeys = headers.map(normaliseHeaderKey);
   const hiddenColumns = options.blastAlignment
-    ? new Set(["qstart", "qend", "sstart", "send", "qseq", "sseq"])
+    ? new Set(["qstart", "qend", "sstart", "send", "qseq", "sseq", "qseq_translated", "btop"])
     : new Set();
   const alignmentKey = options.blastAlignmentKey || "blast";
   const visibleIndices = headers
@@ -389,7 +366,7 @@ function renderDetailTable(headers, rows, options = {}) {
                   </tr>
                   <tr class="blast-align-row" id="${alignmentKey}-align-${rowIndex}" hidden>
                     <td colspan="${visibleIndices.length + 1}">
-                      <div class="blast-align-panel">${buildBlastAlignment(rowMap)}</div>
+                      <div class="blast-align-panel">${buildBlastAlignment(rowMap, 60, alignmentKey)}</div>
                     </td>
                   </tr>
                 `;

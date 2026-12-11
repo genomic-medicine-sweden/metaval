@@ -231,9 +231,8 @@ def read_tsv_table(path: Path) -> dict[str, list[list[str]]]:
 
 
 def parse_read_entries(path: Path, max_records=None) -> list[dict[str, str]]:
-    """Parse up to max_records FASTA records for report displa."""
+    """Parse complete FASTA records; None includes all records."""
     entries: list[dict[str, str]] = []
-    current: list[str] = []
     with path.open(encoding="utf-8") as handle:
         first = handle.readline()
         if not first:
