@@ -813,7 +813,7 @@
                     "krakentools": "1.2.1"
                 },
                 "MEDAKA": {
-                    "medaka": "2.0.1",
+                    "medaka": "2.2.2",
                     "seqkit": "2.9.0"
                 },
                 "METAVAL_REPORT": {
@@ -933,10 +933,10 @@
         "content": [
             [
                 "SRR13439790_taxid_9606_Homo_sapiens_samtools_filtered.fasta:md5,cf3d0053aeb58ff702db95e4ade876a2",
-                "SRR13439799_taxid_211044_Influenza_A_virus_H1N1_medaka_sorted_filtered.fasta:md5,10864e06487153a83202326f3e7cdf38",
+                "SRR13439799_taxid_211044_Influenza_A_virus_H1N1_medaka_sorted_filtered.fasta:md5,56f5e83d6ccc1b908b165f2c23c1e03f",
                 "SRR13439802_taxid_9606_Homo_sapiens_samtools_filtered.fasta:md5,0d741d4bef32c3f7058b687b22ffeeae",
                 "SRR13439790_taxid_9606_Homo_sapiens_samtools.fasta:md5,a20659608df7957f7c754fe1bcdf649f",
-                "SRR13439799_taxid_211044_Influenza_A_virus_H1N1_medaka_sorted.fasta:md5,e1c0dd7352c0f3dd86236abc88c3c69e",
+                "SRR13439799_taxid_211044_Influenza_A_virus_H1N1_medaka_sorted.fasta:md5,46b687d27375a3dd3d972ee0bdf34e9b",
                 "SRR13439802_taxid_9606_Homo_sapiens_samtools.fasta:md5,8cff0619ee78e3b04161366450f2de27",
                 "SRR13439813_taxid_9606_Homo_sapiens_samtools.fasta:md5,a06778a8d2ca667eb4f12d1fd7a43f87"
             ]
