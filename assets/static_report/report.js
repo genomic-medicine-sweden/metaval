@@ -86,8 +86,10 @@ function reconstructBlastxAlignment(query, subject, btop, length) {
   }
 
   if (
-    queryCursor !== query.length || subjectCursor !== subject.length ||
-    queryAligned.length !== length || subjectAligned.length !== length
+    queryCursor !== query.length ||
+    subjectCursor !== subject.length ||
+    queryAligned.length !== length ||
+    subjectAligned.length !== length
   ) {
     throw new Error("BTOP does not match alignment length");
   }
@@ -135,9 +137,7 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
     }).join("");
 
     const queryRange = advanceAlignmentCoord(queryNtCursor, queryChunk, queryStep * 3);
-    const queryChunkEnd = /[^-]/.test(queryChunk)
-      ? queryRange.last + queryStep * 2
-      : queryNtCursor;
+    const queryChunkEnd = /[^-]/.test(queryChunk) ? queryRange.last + queryStep * 2 : queryNtCursor;
     const subjectRange = advanceAlignmentCoord(subjectCursor, subjectChunk, subjectStep);
 
     lines.push(
@@ -162,9 +162,7 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
 }
 
 function buildBlastAlignment(rowMap, width = 60, alignmentType = "blastn") {
-  const qseq = String(
-    (alignmentType === "blastx" ? rowMap.qseq_translated : rowMap.qseq) || "",
-  );
+  const qseq = String((alignmentType === "blastx" ? rowMap.qseq_translated : rowMap.qseq) || "");
   const sseq = String(rowMap.sseq || "");
   const qstart = Number(rowMap.qstart);
   const qend = Number(rowMap.qend);
@@ -188,9 +186,7 @@ function buildBlastAlignment(rowMap, width = 60, alignmentType = "blastn") {
 
     if (rowMap.btop) {
       try {
-        const aligned = reconstructBlastxAlignment(
-          queryAa, subjectAa, rowMap.btop, Number(rowMap.length),
-        );
+        const aligned = reconstructBlastxAlignment(queryAa, subjectAa, rowMap.btop, Number(rowMap.length));
         queryAa = aligned.query;
         subjectAa = aligned.subject;
       } catch {
