@@ -137,7 +137,7 @@
                 "subset_read_threshold": {
                     "type": "integer",
                     "default": 10,
-                    "description": "Read count threshold for subsetting reads before BLAST. If the number of reads assigned to a taxid is higher than this threshold, only the first reads are used. The default is 10.",
+                    "description": "Subset the first N sequences for each taxid and classifier before BLAST. Applies to raw reads when assembly is disabled and to contigs/scaffolds from de novo assembly. Files with more than N sequences are reduced to the first N in file order. The default is 10",
                     "fa_icon": "filter"
                 }
             }
