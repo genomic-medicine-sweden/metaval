@@ -7,10 +7,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_centrifuge.spades.log exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:14.796009874",
+        "timestamp": "2026-12-11T17:01:07.623384",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "spades_diamond": {
@@ -22,10 +22,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_diamond.warnings.log exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:15.11566685",
+        "timestamp": "2026-12-11T17:01:07.938402",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "bowtie2_build": {
@@ -51,10 +51,10 @@
                 "GCA_020882845.1_ASM2088284v1_genomic.fna.rev.2.bt2:md5,f8ce76e79e194e6873f965a4d9381365"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:09.575272263",
+        "timestamp": "2026-12-11T17:01:02.962527",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "consensus_filtered": {
@@ -66,10 +66,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:10.730233884",
+        "timestamp": "2026-12-11T17:01:03.882505",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_samtools_coverage": {
@@ -83,10 +83,10 @@
                 "SRR13439813_taxid_9606_Homo_sapiens.txt:md5,8e82979cb0000fca839aa8bc4b83a9d8"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:13.484027531",
+        "timestamp": "2026-12-11T17:01:06.386723",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "spades_kraken2": {
@@ -102,10 +102,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_kraken2.warnings.log exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:14.467034386",
+        "timestamp": "2026-12-11T17:01:07.304857",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_igv": {
@@ -117,10 +117,10 @@
                 "SRR13439813_taxid_9606_Homo_sapiens_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:12.565220292",
+        "timestamp": "2026-12-11T17:01:05.500658",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "minimap2_align": {
@@ -140,10 +140,10 @@
                 "SRR13439799_kraken2_taxid_211044_Influenza-A-virus-A-Puerto-Rico-8-1934-H1N1_mappingorganism_Influenza-A-virus-A-Puerto-Rico-8-1934-H1N1_GCA_037915385.1_sorted.bam.bai:md5,b5a387febb590dc82fea618364ae2996"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:10.227972923",
+        "timestamp": "2026-12-11T17:01:03.40286",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogen_bowtie2_align": {
@@ -160,10 +160,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-21T13:05:11.594878066",
+        "timestamp": "2026-12-11T17:01:04.59249",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "extracted_reads": {
@@ -195,10 +195,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126.extracted_diamond_read_2.fa(extracted reads diamond) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:09.40724044",
+        "timestamp": "2026-12-11T17:01:02.847282",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "minimap2_index": {
@@ -207,10 +207,10 @@
                 "GCA_037915385.1_ASM3791538v1_genomic.fna.mmi exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:09.985253732",
+        "timestamp": "2026-12-11T17:01:03.196965",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_coverage": {
@@ -228,10 +228,10 @@
                 "SRR13439813_kraken2_taxid_878220_Chryseobacterium-sp-StRB126_mappingorganism_Chryseobacterium-sp-StRB126_GCA_000829375.1.txt:md5,4bae01da316ee153b39e67c9072fb3e9"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:16.094990963",
+        "timestamp": "2026-12-11T17:01:08.894907",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "igv": {
@@ -249,10 +249,10 @@
                 "SRR13439813_kraken2_taxid_878220_Chryseobacterium-sp-StRB126_mappingorganism_Chryseobacterium-sp-StRB126_GCA_000829375.1_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:10.936851984",
+        "timestamp": "2026-12-11T17:01:04.08128",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "blastx": {
@@ -272,10 +272,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_centrifuge_blastx_filtered_summary.txt(centrifuge) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:09.200915065",
+        "timestamp": "2026-12-11T17:01:02.764364",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogen_bowtie2_build": {
@@ -289,10 +289,10 @@
                 "reference.fasta.rev.2.bt2l:md5,061d25379a3f57db6e974ba06aeed404"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:11.130651135",
+        "timestamp": "2026-12-11T17:01:04.275389",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "all_files": {
@@ -393,6 +393,11 @@
                 "pipeline_info/genomic-medicine-sweden_metaval_software_mqc_versions.yml",
                 "verifyspecies",
                 "verifyspecies/blast",
+                "verifyspecies/blast/assembly_subset",
+                "verifyspecies/blast/assembly_subset/centrifuge",
+                "verifyspecies/blast/assembly_subset/centrifuge/SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_centrifuge_subset.fa",
+                "verifyspecies/blast/assembly_subset/kraken2",
+                "verifyspecies/blast/assembly_subset/kraken2/SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_kraken2_subset.fa",
                 "verifyspecies/blast/blastn",
                 "verifyspecies/blast/blastn/centrifuge",
                 "verifyspecies/blast/blastn/centrifuge/SRR13439790_taxid_878220_Chryseobacterium-sp-StRB126_centrifuge_blast_filtered.txt",
@@ -621,10 +626,10 @@
                 "verifyspecies/taxpasta_flagged/SRR13439813_DNA_HLSAN_kraken2.tsv"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:08.94958639",
+        "timestamp": "2026-12-11T17:01:02.64582",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_samtools_depth": {
@@ -638,10 +643,10 @@
                 "SRR13439813_taxid_9606_Homo_sapiens.tsv:md5,e9524b7ba5c8d3c03ddc397af5da18d5"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:14.082879945",
+        "timestamp": "2026-12-11T17:01:06.97603",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_depth": {
@@ -659,10 +664,10 @@
                 "SRR13439813_kraken2_taxid_878220_Chryseobacterium-sp-StRB126_mappingorganism_Chryseobacterium-sp-StRB126_GCA_000829375.1.tsv:md5,ef7d2114b3ee4afe5888182a63c4624e"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:16.866943412",
+        "timestamp": "2026-12-11T17:01:09.539984",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "consensus_raw": {
@@ -677,10 +682,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_samtools.fasta(Raw consensus for verify species workflow) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:10.482571444",
+        "timestamp": "2026-12-11T17:01:03.640694",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "blastn": {
@@ -712,10 +717,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_diamond_blast_filtered_summary.txt(diamond) true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:09.117981235",
+        "timestamp": "2026-12-11T17:01:02.713304",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_reads_blast": {
@@ -726,10 +731,10 @@
                 "SRR13439799_taxid_488241_Influenza_A_virus_H2N2_1.fasta.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:12.857242783",
+        "timestamp": "2026-12-11T17:01:05.786576",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_blast": {
@@ -743,10 +748,10 @@
                 true
             ]
         ],
-        "timestamp": "2026-11-21T13:05:11.890218764",
+        "timestamp": "2026-12-11T17:01:04.894948",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_taxid": {
@@ -881,6 +886,9 @@
                 "SEQKIT_FQ2FA": {
                     "seqkit": "2.13.0"
                 },
+                "SEQKIT_HEAD_DENOVO": {
+                    "seqkit": "2.13.0"
+                },
                 "SPADES": {
                     "spades": "4.1.0"
                 },
@@ -892,10 +900,10 @@
                 }
             }
         ],
-        "timestamp": "2026-11-21T13:05:08.922293238",
+        "timestamp": "2026-12-11T17:01:02.625708",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_reads_consensus": {
@@ -915,10 +923,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-21T13:05:13.187576308",
+        "timestamp": "2026-12-11T17:01:06.093358",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_consensus": {
@@ -933,10 +941,10 @@
                 "SRR13439813_taxid_9606_Homo_sapiens_samtools.fasta:md5,a06778a8d2ca667eb4f12d1fd7a43f87"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:12.187438183",
+        "timestamp": "2026-12-11T17:01:05.185558",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_coverage_plot": {
@@ -954,10 +962,10 @@
                 "SRR13439813_kraken2_taxid_878220_Chryseobacterium-sp-StRB126_mappingorganism_Chryseobacterium-sp-StRB126_GCA_000829375.1.png exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:16.424058314",
+        "timestamp": "2026-12-11T17:01:09.223407",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "fastqc": {
@@ -983,10 +991,10 @@
                 "SRR13439813_taxid_878220_Chryseobacterium-sp-StRB126_kraken2_2_fastqc.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:15.76885789",
+        "timestamp": "2026-12-11T17:01:08.57975",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "report": {
@@ -995,10 +1003,10 @@
                 "metaval_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:15.444697917",
+        "timestamp": "2026-12-11T17:01:08.262042",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "bowtie2_align": {
@@ -1030,10 +1038,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-21T13:05:09.548432664",
+        "timestamp": "2026-12-11T17:01:02.941108",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "pathogens_samtools_coverage_plot": {
@@ -1046,10 +1054,10 @@
                 "SRR13439813_taxid_9606_Homo_sapiens.png exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:13.787345781",
+        "timestamp": "2026-12-11T17:01:06.681767",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "taxpasta_flagged": {
@@ -1069,10 +1077,10 @@
                 "SRR13439813_DNA_HLSAN_kraken2.tsv:md5,84fa65443ae632a3399997dfc47e85ae"
             ]
         ],
-        "timestamp": "2026-11-21T13:05:20.590356424",
+        "timestamp": "2026-12-11T17:01:13.06078",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }

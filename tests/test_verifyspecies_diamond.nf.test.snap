@@ -16,6 +16,9 @@
                 "pipeline_info/genomic-medicine-sweden_metaval_software_mqc_versions.yml",
                 "verifyspecies",
                 "verifyspecies/blast",
+                "verifyspecies/blast/assembly_subset",
+                "verifyspecies/blast/assembly_subset/diamond",
+                "verifyspecies/blast/assembly_subset/diamond/SRR13439813_taxid_2886042_Shigella-virus-Moo19_diamond_subset.fa",
                 "verifyspecies/blast/blastn",
                 "verifyspecies/blast/blastn/diamond",
                 "verifyspecies/blast/blastn/diamond/SRR13439790_taxid_2886042_Shigella-virus-Moo19_diamond_blast_filtered.txt",
@@ -184,10 +187,10 @@
                 "verifyspecies/viral_taxids/SRR13439813_diamond_viral_taxids.tsv"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:09.911407442",
+        "timestamp": "2026-12-11T20:34:59.27085",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "viral_taxids": {
@@ -199,10 +202,10 @@
                 "SRR13439813_diamond_viral_taxids.tsv:md5,99c315cbd450d9f5985ce95adf418aa8"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.077699189",
+        "timestamp": "2026-12-11T20:35:00.111558",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "spades_diamond": {
@@ -240,10 +243,10 @@
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_diamond.spades.log exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.005873734",
+        "timestamp": "2026-12-11T20:35:00.053252",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "bowtie2_build": {
@@ -257,10 +260,10 @@
                 "GCA_020882845.1_ASM2088284v1_genomic.fna.rev.2.bt2:md5,f8ce76e79e194e6873f965a4d9381365"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.502167578",
+        "timestamp": "2026-12-11T20:34:59.637549",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_depth": {
@@ -272,10 +275,10 @@
                 "SRR13439813_diamond_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv:md5,2e97515721c4072b7032ff14196e42a9"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.448138437",
+        "timestamp": "2026-12-11T20:35:00.418341",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "consensus_filtered": {
@@ -287,10 +290,10 @@
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.853509648",
+        "timestamp": "2026-12-11T20:34:59.930925",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "consensus_raw": {
@@ -302,10 +305,10 @@
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_samtools.fasta(Raw consensus for verify species workflow) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.775734412",
+        "timestamp": "2026-12-11T20:34:59.852929",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "blastn": {
@@ -325,10 +328,10 @@
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_diamond_blast_filtered_summary.txt(diamond) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:09.992511044",
+        "timestamp": "2026-12-11T20:34:59.322763",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "minimap2_align": {
@@ -343,10 +346,10 @@
                 "SRR13439799_diamond_taxid_11320_Influenza-A-virus_mappingorganism_Influenza-A-virus-A-Puerto-Rico-8-1934-H1N1_GCA_037915385.1_sorted.bam.bai:md5,e36afccb6d31ab7260ab9ab9c65a919a"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.691777072",
+        "timestamp": "2026-12-11T20:34:59.778339",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "extracted_reads": {
@@ -391,10 +394,10 @@
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19.extracted_diamond_read_2.fa(extracted reads diamond) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.339445393",
+        "timestamp": "2026-12-11T20:34:59.557483",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "minimap2_index": {
@@ -403,10 +406,10 @@
                 "GCA_037915385.1_ASM3791538v1_genomic.fna.mmi exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.604549197",
+        "timestamp": "2026-12-11T20:34:59.70922",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_coverage_plot": {
@@ -418,10 +421,10 @@
                 "SRR13439813_diamond_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.380117025",
+        "timestamp": "2026-12-11T20:35:00.358934",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_verifyspecies_diamond": {
@@ -521,6 +524,9 @@
                 "SEQKIT_FQ2FA": {
                     "seqkit": "2.13.0"
                 },
+                "SEQKIT_HEAD_DENOVO": {
+                    "seqkit": "2.13.0"
+                },
                 "SPADES": {
                     "spades": "4.1.0"
                 },
@@ -532,10 +538,10 @@
                 }
             }
         ],
-        "timestamp": "2026-11-21T13:00:09.876131631",
+        "timestamp": "2026-12-11T20:34:59.251607",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "fastqc": {
@@ -554,10 +560,10 @@
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_diamond_2_fastqc.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.228734082",
+        "timestamp": "2026-12-11T20:35:00.233042",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_coverage": {
@@ -569,10 +575,10 @@
                 "SRR13439813_diamond_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt:md5,fbfd16332f0c4360bf92adaea0f0b23f"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.307353323",
+        "timestamp": "2026-12-11T20:35:00.290802",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "report": {
@@ -581,10 +587,10 @@
                 "metaval_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.153193299",
+        "timestamp": "2026-12-11T20:35:00.173671",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "bowtie2_align": {
@@ -601,10 +607,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.482447052",
+        "timestamp": "2026-12-11T20:34:59.62838",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "igv": {
@@ -616,10 +622,10 @@
                 "SRR13439813_diamond_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:10.929648482",
+        "timestamp": "2026-12-11T20:34:59.994849",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "taxpasta_flagged": {
@@ -631,10 +637,10 @@
                 "SRR13439813_DNA_HLSAN_diamond.tsv:md5,d4e550714e2dfe900a2c554597768b0e"
             ]
         ],
-        "timestamp": "2026-11-21T13:00:11.541446575",
+        "timestamp": "2026-12-11T20:35:00.516348",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }

@@ -336,19 +336,6 @@ workflow METAVAL {
             ch_denovo_fasta = ch_denovo_fasta.mix( PIGZ_UNCOMPRESS_FLYE.out.file )
         }
 
-        // Select first N contigs/scaffolds for BLAST if the number of contigs/scaffolds exceeds params.subset_read_threshold
-        ch_denovo_fasta_branch = ch_denovo_fasta
-            .branch { _meta, fasta ->
-                direct: fasta.countFasta() <= params.subset_read_threshold
-                subset: true
-            }
-        SEQKIT_HEAD_DENOVO (
-            ch_denovo_fasta_branch.subset.map { meta, fasta ->
-                [ meta, fasta, params.subset_read_threshold ]
-            }
-        )
-        ch_denovo_blast_input = ch_denovo_fasta_branch.direct.mix(SEQKIT_HEAD_DENOVO.out.subset)
-
         //
         // SUBWORKFLOW: BLAST
         //
@@ -370,6 +357,20 @@ workflow METAVAL {
                 ch_blast_reads_fasta = ch_taxid_reads_filter.blast_reads
                     .join(ch_blast_reads_fasta)
                     .map { meta, _reads, fasta -> [meta, fasta]}
+
+                // Select first N contigs/scaffolds for BLAST if the number of contigs/scaffolds exceeds params.subset_read_threshold
+                ch_denovo_fasta_branch = ch_denovo_fasta
+                    .branch { _meta, fasta ->
+                        direct: fasta.countFasta() <= params.subset_read_threshold
+                        subset: true
+                    }
+                SEQKIT_HEAD_DENOVO (
+                    ch_denovo_fasta_branch.subset.map { meta, fasta ->
+                        [ meta, fasta, params.subset_read_threshold ]
+                    }
+                )
+                ch_denovo_blast_input = ch_denovo_fasta_branch.direct.mix(SEQKIT_HEAD_DENOVO.out.subset)
+
                 ch_blast_query_input = ch_blast_reads_fasta.mix(ch_denovo_blast_input)
 
             } else {

@@ -16,6 +16,10 @@
                 "pipeline_info/genomic-medicine-sweden_metaval_software_mqc_versions.yml",
                 "verifyspecies",
                 "verifyspecies/blast",
+                "verifyspecies/blast/assembly_subset",
+                "verifyspecies/blast/assembly_subset/kraken2",
+                "verifyspecies/blast/assembly_subset/kraken2/SRR13439802_taxid_11676_Human-immunodeficiency-virus-1_kraken2_subset.fa",
+                "verifyspecies/blast/assembly_subset/kraken2/SRR13439813_taxid_2886042_Shigella-virus-Moo19_kraken2_subset.fa",
                 "verifyspecies/blast/blastn",
                 "verifyspecies/blast/blastn/kraken2",
                 "verifyspecies/blast/blastn/kraken2/SRR13439790_taxid_1920753_Gamaleyavirus_kraken2_blast_filtered.txt",
@@ -104,8 +108,6 @@
                 "verifyspecies/consensus/filtered/SRR13439813_taxid_2234086_Shigella-virus-Moo19_samtools_filtered.fasta",
                 "verifyspecies/consensus/filtered/SRR13439813_taxid_2750853_Shigella-virus-Moo19_samtools_filtered.fasta",
                 "verifyspecies/consensus/filtered/SRR13439813_taxid_2853091_Shigella-virus-Moo19_samtools_filtered.fasta",
-                "verifyspecies/consensus/filtered/SRR13439813_taxid_2886042_Escherichia-phage-PGN829-1_samtools_filtered.fasta",
-                "verifyspecies/consensus/filtered/SRR13439813_taxid_2886042_Escherichia-phage-vB-EcoP-G7C_samtools_filtered.fasta",
                 "verifyspecies/consensus/filtered/SRR13439813_taxid_2886042_Shigella-virus-Moo19_samtools_filtered.fasta",
                 "verifyspecies/consensus/filtered/SRR13439813_taxid_2886925_Escherichia-phage-ECBP1_samtools_filtered.fasta",
                 "verifyspecies/consensus/filtered/SRR13439813_taxid_2886925_Shigella-virus-Moo19_samtools_filtered.fasta",
@@ -131,8 +133,6 @@
                 "verifyspecies/consensus/raw/SRR13439813_taxid_2750853_Shigella-virus-Moo19_samtools.fasta",
                 "verifyspecies/consensus/raw/SRR13439813_taxid_2810370_Shigella-virus-Moo19_samtools.fasta",
                 "verifyspecies/consensus/raw/SRR13439813_taxid_2853091_Shigella-virus-Moo19_samtools.fasta",
-                "verifyspecies/consensus/raw/SRR13439813_taxid_2886042_Escherichia-phage-PGN829-1_samtools.fasta",
-                "verifyspecies/consensus/raw/SRR13439813_taxid_2886042_Escherichia-phage-vB-EcoP-G7C_samtools.fasta",
                 "verifyspecies/consensus/raw/SRR13439813_taxid_2886042_Shigella-virus-Moo19_samtools.fasta",
                 "verifyspecies/consensus/raw/SRR13439813_taxid_2886925_Escherichia-phage-ECBP1_samtools.fasta",
                 "verifyspecies/consensus/raw/SRR13439813_taxid_2886925_Shigella-virus-Moo19_samtools.fasta",
@@ -297,8 +297,6 @@
                 "verifyspecies/igv/SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html",
                 "verifyspecies/igv/SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html",
                 "verifyspecies/igv/SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html",
-                "verifyspecies/igv/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1_report.html",
-                "verifyspecies/igv/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1_report.html",
                 "verifyspecies/igv/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html",
                 "verifyspecies/igv/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1_report.html",
                 "verifyspecies/igv/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html",
@@ -345,10 +343,6 @@
                 "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam.bai",
                 "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam",
                 "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam.bai",
-                "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1_sorted.bam",
-                "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1_sorted.bam.bai",
-                "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1_sorted.bam",
-                "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1_sorted.bam.bai",
                 "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam",
                 "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam.bai",
                 "verifyspecies/mapping/bowtie2/align/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1_sorted.bam",
@@ -372,14 +366,6 @@
                 "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-ECBP1/bowtie2/GCA_000900235.1_ViralProj177527_genomic.fna.4.bt2",
                 "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-ECBP1/bowtie2/GCA_000900235.1_ViralProj177527_genomic.fna.rev.1.bt2",
                 "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-ECBP1/bowtie2/GCA_000900235.1_ViralProj177527_genomic.fna.rev.2.bt2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2/GCA_003575565.1_ASM357556v1_genomic.fna.1.bt2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2/GCA_003575565.1_ASM357556v1_genomic.fna.2.bt2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2/GCA_003575565.1_ASM357556v1_genomic.fna.3.bt2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2/GCA_003575565.1_ASM357556v1_genomic.fna.4.bt2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2/GCA_003575565.1_ASM357556v1_genomic.fna.rev.1.bt2",
-                "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-PGN829-1/bowtie2/GCA_003575565.1_ASM357556v1_genomic.fna.rev.2.bt2",
                 "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-U1G",
                 "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-U1G/bowtie2",
                 "verifyspecies/mapping/bowtie2/build/mappingorganism_Escherichia-phage-U1G/bowtie2/GCA_020475385.1_ASM2047538v1_genomic.fna.1.bt2",
@@ -468,8 +454,6 @@
                 "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt",
                 "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt",
                 "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt",
-                "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1.txt",
-                "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1.txt",
                 "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt",
                 "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1.txt",
                 "verifyspecies/samtools/coverage/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt",
@@ -495,8 +479,6 @@
                 "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png",
                 "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png",
                 "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png",
-                "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1.png",
-                "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1.png",
                 "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png",
                 "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1.png",
                 "verifyspecies/samtools/coverage_plot/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png",
@@ -522,8 +504,6 @@
                 "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv",
                 "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv",
                 "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv",
-                "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1.tsv",
-                "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1.tsv",
                 "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv",
                 "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1.tsv",
                 "verifyspecies/samtools/depth/SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv",
@@ -621,10 +601,10 @@
                 "verifyspecies/viral_taxids/SRR13439813_kraken2_viral_taxids.tsv"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:44.748566204",
+        "timestamp": "2026-12-11T20:17:21.971506",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "viral_taxids": {
@@ -636,10 +616,10 @@
                 "SRR13439813_kraken2_viral_taxids.tsv:md5,3292cc74a75127c202a90c773c8f881f"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:51.431426041",
+        "timestamp": "2026-12-11T20:17:26.462668",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "bowtie2_build": {
@@ -657,12 +637,6 @@
                 "GCA_000900235.1_ViralProj177527_genomic.fna.4.bt2:md5,4037fca7d360403f8be349dcbbc0080d",
                 "GCA_000900235.1_ViralProj177527_genomic.fna.rev.1.bt2:md5,d0d13a32ca7b17c8c9517cd03ac0914f",
                 "GCA_000900235.1_ViralProj177527_genomic.fna.rev.2.bt2:md5,23a47f4c1160f510b63379fc7cd462fb",
-                "GCA_003575565.1_ASM357556v1_genomic.fna.1.bt2:md5,89cbc20daaa30f60091dce8ec9b211ed",
-                "GCA_003575565.1_ASM357556v1_genomic.fna.2.bt2:md5,7b0add706c8e793706d1c4d929a61592",
-                "GCA_003575565.1_ASM357556v1_genomic.fna.3.bt2:md5,f6e6d398d5673e1d149ab1749572256d",
-                "GCA_003575565.1_ASM357556v1_genomic.fna.4.bt2:md5,00c5a5d4accaec12129090276011e0f3",
-                "GCA_003575565.1_ASM357556v1_genomic.fna.rev.1.bt2:md5,d3a65b575c701ce7545572fd4ded738c",
-                "GCA_003575565.1_ASM357556v1_genomic.fna.rev.2.bt2:md5,6bfe216f20169a73b9d9d36b31426f6b",
                 "GCA_020475385.1_ASM2047538v1_genomic.fna.1.bt2:md5,9cc6588f6bdd18b232f8ad2af37f0ad0",
                 "GCA_020475385.1_ASM2047538v1_genomic.fna.2.bt2:md5,89b7b031469256ff94837843ea650c41",
                 "GCA_020475385.1_ASM2047538v1_genomic.fna.3.bt2:md5,2be7a04fdba1019bfc88a4fbfc3bd1e2",
@@ -707,10 +681,10 @@
                 "GCA_020882845.1_ASM2088284v1_genomic.fna.rev.2.bt2:md5,f8ce76e79e194e6873f965a4d9381365"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:46.351494835",
+        "timestamp": "2026-12-11T20:17:22.778136",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_depth": {
@@ -737,17 +711,15 @@
                 "SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv:md5,29e7b0e3a0420716ca2cce9929fdab8a",
                 "SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv:md5,e50bb4ca34805b3332f309265c03e87f",
                 "SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv:md5,062019ded3226a8ad93550b499c78ddd",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1.tsv:md5,9871057c4f97522a012c2840aecf1d1e",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1.tsv:md5,a73d79d01cd4d9d993d8fabfa638f603",
                 "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv:md5,9fbf7eeb5c246afe5c897b267cc98325",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1.tsv:md5,491ddfb0c4e2763f9ba45ae379f332af",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.tsv:md5,d6451f57077e8cb07b49a6b43cb16478"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:54.064202799",
+        "timestamp": "2026-12-11T20:17:29.409317",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "consensus_filtered": {
@@ -769,17 +741,15 @@
                 "SRR13439813_taxid_2234086_Shigella-virus-Moo19_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2750853_Shigella-virus-Moo19_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2853091_Shigella-virus-Moo19_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
-                "SRR13439813_taxid_2886042_Escherichia-phage-PGN829-1_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
-                "SRR13439813_taxid_2886042_Escherichia-phage-vB-EcoP-G7C_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2886925_Escherichia-phage-ECBP1_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2886925_Shigella-virus-Moo19_samtools_filtered.fasta(Filtered consensus for verify species workflow) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:49.94180278",
+        "timestamp": "2026-12-11T20:17:25.108323",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "spades_kraken2": {
@@ -867,10 +837,10 @@
                 "SRR13439813_taxid_68416_Woolly-monkey-hepatitis-B-virus_kraken2.warnings.log exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:50.936797911",
+        "timestamp": "2026-12-11T20:17:26.024231",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "consensus_raw": {
@@ -897,17 +867,15 @@
                 "SRR13439813_taxid_2750853_Shigella-virus-Moo19_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2810370_Shigella-virus-Moo19_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2853091_Shigella-virus-Moo19_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
-                "SRR13439813_taxid_2886042_Escherichia-phage-PGN829-1_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
-                "SRR13439813_taxid_2886042_Escherichia-phage-vB-EcoP-G7C_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2886042_Shigella-virus-Moo19_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2886925_Escherichia-phage-ECBP1_samtools.fasta(Raw consensus for verify species workflow) contains string:true",
                 "SRR13439813_taxid_2886925_Shigella-virus-Moo19_samtools.fasta(Raw consensus for verify species workflow) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:49.397398142",
+        "timestamp": "2026-12-11T20:17:24.572529",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "blastn": {
@@ -951,10 +919,10 @@
                 "SRR13439813_taxid_2886925_Escherichia-phage-N4_kraken2_blast_filtered_summary.txt(kraken2) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:44.954365249",
+        "timestamp": "2026-12-11T20:17:22.078931",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "minimap2_align": {
@@ -969,10 +937,10 @@
                 "SRR13439799_kraken2_taxid_211044_Influenza-A-virus-A-Puerto-Rico-8-1934-H1N1_mappingorganism_Influenza-A-virus-A-Puerto-Rico-8-1934-H1N1_GCA_037915385.1_sorted.bam.bai:md5,b5a387febb590dc82fea618364ae2996"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:48.811987896",
+        "timestamp": "2026-12-11T20:17:23.988009",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_verifyspecies_kraken2": {
@@ -1078,6 +1046,9 @@
                 "SEQKIT_FQ2FA": {
                     "seqkit": "2.13.0"
                 },
+                "SEQKIT_HEAD_DENOVO": {
+                    "seqkit": "2.13.0"
+                },
                 "SPADES": {
                     "spades": "4.1.0"
                 },
@@ -1089,10 +1060,10 @@
                 }
             }
         ],
-        "timestamp": "2026-11-21T16:15:44.723724795",
+        "timestamp": "2026-12-11T20:17:21.951876",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "extracted_reads": {
@@ -1199,10 +1170,10 @@
                 "SRR13439813_taxid_68416_Woolly-monkey-hepatitis-B-virus.extracted_kraken2_read_2.fa(extracted reads kraken2) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:46.064539159",
+        "timestamp": "2026-12-11T20:17:22.619393",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "minimap2_index": {
@@ -1211,10 +1182,10 @@
                 "GCA_037915385.1_ASM3791538v1_genomic.fna.mmi exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:48.24116723",
+        "timestamp": "2026-12-11T20:17:23.369315",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_coverage_plot": {
@@ -1241,17 +1212,15 @@
                 "SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png exists: true",
                 "SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png exists: true",
                 "SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png exists: true",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1.png exists: true",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1.png exists: true",
                 "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png exists: true",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1.png exists: true",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.png exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:53.464102319",
+        "timestamp": "2026-12-11T20:17:28.870929",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "fastqc": {
@@ -1296,10 +1265,10 @@
                 "SRR13439813_taxid_2886925_Escherichia-phage-N4_kraken2_2_fastqc.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:52.433283128",
+        "timestamp": "2026-12-11T20:17:27.457699",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "samtools_coverage": {
@@ -1326,17 +1295,15 @@
                 "SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt:md5,73f60fb3a5f3ead33516488d54d9d62c",
                 "SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt:md5,2b2e4083e1f573d3256c6fc641e58407",
                 "SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt:md5,60740570ab2dfbea9986cb811ab37192",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1.txt:md5,1d593a8e1cb19a5b8b43c9b1366972a4",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1.txt:md5,1dddc4dae47e39b26bdd862bca38129f",
                 "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt:md5,2a366a9b6069259940271e73313a9e5f",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1.txt:md5,d5b86553c893ad48279d851ffdb25830",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1.txt:md5,58d0df6890b38d70451fa19a1b762f59"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:52.932675889",
+        "timestamp": "2026-12-11T20:17:27.930787",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "report": {
@@ -1345,10 +1312,10 @@
                 "metaval_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:51.932547515",
+        "timestamp": "2026-12-11T20:17:26.995057",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "bowtie2_align": {
@@ -1415,12 +1382,6 @@
                     "SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam bowtie2 align statistics: [maxReadLength:150, minReadLength:83, meanReadLength:116, maxQuality:40, minQuality:8, meanQuality:23, readCount:24, duplicateReadCount:0, sorted:true]"
                 ],
                 [
-                    "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1_sorted.bam bowtie2 align statistics: [maxReadLength:150, minReadLength:43, meanReadLength:126, maxQuality:24, minQuality:0, meanQuality:4, readCount:138, duplicateReadCount:0, sorted:true]"
-                ],
-                [
-                    "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1_sorted.bam bowtie2 align statistics: [maxReadLength:150, minReadLength:43, meanReadLength:125, maxQuality:24, minQuality:0, meanQuality:5, readCount:156, duplicateReadCount:0, sorted:true]"
-                ],
-                [
                     "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_sorted.bam bowtie2 align statistics: [maxReadLength:150, minReadLength:35, meanReadLength:127, maxQuality:42, minQuality:0, meanQuality:22, readCount:5480, duplicateReadCount:0, sorted:true]"
                 ],
                 [
@@ -1431,10 +1392,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-21T16:15:46.30688698",
+        "timestamp": "2026-12-11T20:17:22.755824",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "igv": {
@@ -1461,17 +1422,15 @@
                 "SRR13439813_kraken2_taxid_2750853_Escherichia-phage-vB-EcoP-SP5M_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html exists: true",
                 "SRR13439813_kraken2_taxid_2810370_Escherichia-phage-vB-EcoP-ZQ2_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html exists: true",
                 "SRR13439813_kraken2_taxid_2853091_Escherichia-phage-U1G_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html exists: true",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-PGN829-1_GCA_003575565.1_report.html exists: true",
-                "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Escherichia-phage-vB-EcoP-G7C_GCA_000891295.1_report.html exists: true",
                 "SRR13439813_kraken2_taxid_2886042_Shigella-virus-Moo19_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html exists: true",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Escherichia-phage-ECBP1_GCA_000900235.1_report.html exists: true",
                 "SRR13439813_kraken2_taxid_2886925_Escherichia-phage-N4_mappingorganism_Shigella-virus-Moo19_GCA_020882845.1_report.html exists: true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:50.436141475",
+        "timestamp": "2026-12-11T20:17:25.574647",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "blastx": {
@@ -1509,10 +1468,10 @@
                 "SRR13439813_taxid_2886925_Escherichia-phage-N4_kraken2_blastx_filtered_summary.txt(kraken2) contains string:true"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:45.041934322",
+        "timestamp": "2026-12-11T20:17:22.125817",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "taxpasta_flagged": {
@@ -1524,10 +1483,10 @@
                 "SRR13439813_DNA_HLSAN_kraken2.tsv:md5,84fa65443ae632a3399997dfc47e85ae"
             ]
         ],
-        "timestamp": "2026-11-21T16:15:54.879058789",
+        "timestamp": "2026-12-11T20:17:30.166378",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }
