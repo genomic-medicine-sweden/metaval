@@ -39,8 +39,8 @@ function advanceAlignmentCoord(start, segment, step) {
 }
 
 function reconstructBlastxAlignment(query, subject, btop, length) {
-  let queryCursor = 0;
-  let subjectCursor = 0;
+  let queryIndex = 0;
+  let subjectIndex = 0;
   let queryAligned = "";
   let subjectAligned = "";
   const operations = String(btop).match(/\d+|[A-Z*\-]{2}/g) || [];
@@ -51,34 +51,34 @@ function reconstructBlastxAlignment(query, subject, btop, length) {
   for (const operation of operations) {
     if (/^\d+$/.test(operation)) {
       const count = Number(operation);
-      if (count > query.length - queryCursor || count > subject.length - subjectCursor) {
+      if (count > query.length - queryIndex || count > subject.length - subjectIndex) {
         throw new Error("BTOP match exceeds sequence length");
       }
-      const queryMatch = query.slice(queryCursor, queryCursor + count);
-      const subjectMatch = subject.slice(subjectCursor, subjectCursor + count);
+      const queryMatch = query.slice(queryIndex, queryIndex + count);
+      const subjectMatch = subject.slice(subjectIndex, subjectIndex + count);
       if (queryMatch !== subjectMatch) {
         throw new Error("BTOP match disagrees with sequences");
       }
       queryAligned += queryMatch;
       subjectAligned += subjectMatch;
-      queryCursor += count;
-      subjectCursor += count;
+      queryIndex += count;
+      subjectIndex += count;
     } else {
       const [queryResidue, subjectResidue] = operation;
       if (queryResidue === "-" && subjectResidue === "-") {
         throw new Error("Invalid BTOP gap");
       }
       if (queryResidue !== "-") {
-        if (query[queryCursor] !== queryResidue) {
+        if (query[queryIndex] !== queryResidue) {
           throw new Error("BTOP query disagrees with sequence");
         }
-        queryCursor += 1;
+        queryIndex += 1;
       }
       if (subjectResidue !== "-") {
-        if (subject[subjectCursor] !== subjectResidue) {
+        if (subject[subjectIndex] !== subjectResidue) {
           throw new Error("BTOP subject disagrees with sequence");
         }
-        subjectCursor += 1;
+        subjectIndex += 1;
       }
       queryAligned += queryResidue;
       subjectAligned += subjectResidue;
@@ -86,8 +86,8 @@ function reconstructBlastxAlignment(query, subject, btop, length) {
   }
 
   if (
-    queryCursor !== query.length ||
-    subjectCursor !== subject.length ||
+    queryIndex !== query.length ||
+    subjectIndex !== subject.length ||
     queryAligned.length !== length ||
     subjectAligned.length !== length
   ) {
@@ -122,7 +122,7 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
   const padCoordinate = (value) => String(value).padStart(coordinateWidth, " ");
   const lines = [`Query nt range: ${escapeHtml(`${queryNtStart}-${queryNtEnd}`)}`, ""];
   let queryNtCursor = queryNtStart;
-  let subjectCursor = subjectStart;
+  let subjectIndex = subjectStart;
   const maxLength = Math.max(querySequence.length, subjectSequence.length);
 
   for (let offset = 0; offset < maxLength; offset += width) {
@@ -138,20 +138,20 @@ function buildProteinAlignment(queryAa, subjectAa, qstart, qend, sstart, send, w
 
     const queryRange = advanceAlignmentCoord(queryNtCursor, queryChunk, queryStep * 3);
     const queryChunkEnd = /[^-]/.test(queryChunk) ? queryRange.last + queryStep * 2 : queryNtCursor;
-    const subjectRange = advanceAlignmentCoord(subjectCursor, subjectChunk, subjectStep);
+    const subjectRange = advanceAlignmentCoord(subjectIndex, subjectChunk, subjectStep);
 
     lines.push(
       `${padLabel("Query")} ${padCoordinate(queryNtCursor)}  ${escapeHtml(queryChunk)}  ${padCoordinate(
         queryChunkEnd,
       )}`,
       `${padLabel("")} ${" ".repeat(coordinateWidth)}  ${escapeHtml(matchChunk)}`,
-      `${padLabel("Sbjct")} ${padCoordinate(subjectCursor)}  ${escapeHtml(subjectChunk)}  ${padCoordinate(
+      `${padLabel("Sbjct")} ${padCoordinate(subjectIndex)}  ${escapeHtml(subjectChunk)}  ${padCoordinate(
         subjectRange.last,
       )}`,
     );
 
     queryNtCursor = queryRange.next;
-    subjectCursor = subjectRange.next;
+    subjectIndex = subjectRange.next;
 
     if (offset + width < maxLength) {
       lines.push("");
@@ -216,8 +216,8 @@ function buildBlastAlignment(rowMap, width = 60, alignmentType = "blastn") {
   const padLabel = (value) => String(value).padEnd(labelWidth, " ");
   const padCoordinate = (value) => String(value).padStart(coordinateWidth, " ");
   const lines = [];
-  let queryCursor = qstart;
-  let subjectCursor = sstart;
+  let queryIndex = qstart;
+  let subjectIndex = sstart;
   const maxLength = Math.max(qseq.length, sseq.length);
 
   for (let offset = 0; offset < maxLength; offset += width) {
@@ -231,21 +231,21 @@ function buildBlastAlignment(rowMap, width = 60, alignmentType = "blastn") {
         : " ";
     }).join("");
 
-    const queryRange = advanceAlignmentCoord(queryCursor, queryChunk, queryStep);
-    const subjectRange = advanceAlignmentCoord(subjectCursor, subjectChunk, subjectStep);
+    const queryRange = advanceAlignmentCoord(queryIndex, queryChunk, queryStep);
+    const subjectRange = advanceAlignmentCoord(subjectIndex, subjectChunk, subjectStep);
 
     lines.push(
-      `${padLabel("Query")} ${padCoordinate(queryCursor)}  ${escapeHtml(queryChunk)}  ${padCoordinate(
+      `${padLabel("Query")} ${padCoordinate(queryIndex)}  ${escapeHtml(queryChunk)}  ${padCoordinate(
         queryRange.last,
       )}`,
       `${padLabel("")} ${" ".repeat(coordinateWidth)}  ${escapeHtml(matchChunk)}`,
-      `${padLabel("Sbjct")} ${padCoordinate(subjectCursor)}  ${escapeHtml(subjectChunk)}  ${padCoordinate(
+      `${padLabel("Sbjct")} ${padCoordinate(subjectIndex)}  ${escapeHtml(subjectChunk)}  ${padCoordinate(
         subjectRange.last,
       )}`,
     );
 
-    queryCursor = queryRange.next;
-    subjectCursor = subjectRange.next;
+    queryIndex = queryRange.next;
+    subjectIndex = subjectRange.next;
 
     if (offset + width < maxLength) {
       lines.push("");
