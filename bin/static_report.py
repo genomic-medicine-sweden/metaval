@@ -230,26 +230,25 @@ def read_tsv_table(path: Path) -> dict[str, list[list[str]]]:
     return {"headers": rows[0], "rows": rows[1:]}
 
 
-def parse_read_entries(path: Path, max_lines: int = 80) -> list[dict[str, str]]:
-    """Parse FASTA or plain text read snippets for report display."""
-    lines = path.read_text(encoding="utf-8").splitlines()[:max_lines]
-
+def parse_read_entries(path: Path, max_records=None) -> list[dict[str, str]]:
+    """Parse complete FASTA records; None includes all records."""
     entries: list[dict[str, str]] = []
-
-    if lines[0].startswith(">"):
-        current: list[str] = []
-        for line in lines:
-            if line.startswith(">") and current:
+    with path.open(encoding="utf-8") as handle:
+        first = handle.readline()
+        if not first:
+            return []
+        current = [first.rstrip("\n")]
+        for line in handle:
+            line = line.rstrip("\n")
+            if line.startswith(">"):
                 entries.append({"header": current[0][1:], "content": "\n".join(current)})
+                if max_records is not None and len(entries) >= max_records:
+                    return entries
                 current = [line]
-            else:
+            elif line:
                 current.append(line)
-        if current:
-            entries.append({"header": current[0][1:], "content": "\n".join(current)})
-        return entries
-
-    return [{"header": path.name, "content": "\n".join(lines)}]
-
+    entries.append({"header": current[0][1:], "content": "\n".join(current)})
+    return entries
 
 def select_reads_source(
     reads_dir: Path,

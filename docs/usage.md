@@ -356,11 +356,19 @@ Filtered BLAST outputs use the following defaults:
 | `--blastx_min_length` | `50`    | Minimum BLASTX alignment length.    |
 | `--blastx_max_evalue` | `0.001` | Maximum BLASTX e-value.             |
 
-Metaval uses a fixed tabular BLAST output format for BLASTN and DIAMOND BLASTX so that downstream filtering and the HTML report can parse the same columns. The output columns are defined in `conf/modules.config` and described by the internal header file `assets/blast_outfmt10_header.txt`:
+Metaval uses fixed tabular output formats for BLASTN and DIAMOND BLASTX so that downstream filtering and the HTML report can parse the results. BLASTN columns are defined in `conf/modules.config` and described by `assets/blastn_outfmt10_header.txt`:
 
 ```text
 qseqid	staxids	sscinames	pident	qlen	length	mismatch	gapopen	qstart	qend	sstart	send	evalue	bitscore	sseqid	qseq	sseq
 ```
+
+DIAMOND BLASTX columns are read directly from `assets/blastx_header.txt`:
+
+```text
+qseqid	staxids	sscinames	pident	qlen	length	mismatch	gapopen	qstart	qend	sstart	send	evalue	bitscore	sseqid	sseq	qseq_translated	btop
+```
+
+The report uses `qseq_translated` for the query protein and `btop` to reconstruct alignment gaps. Query coordinates remain nucleotide positions; subject coordinates are amino-acid positions.
 
 Filtering removes hits without a usable `staxids` or `sscinames`, then applies the configured thresholds to `qlen`, `pident`, `length`, and `evalue`.
 
