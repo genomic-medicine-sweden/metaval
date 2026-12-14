@@ -235,9 +235,7 @@ function buildBlastAlignment(rowMap, width = 60, alignmentType = "blastn") {
     const subjectRange = advanceAlignmentCoord(subjectIndex, subjectChunk, subjectStep);
 
     lines.push(
-      `${padLabel("Query")} ${padCoordinate(queryIndex)}  ${escapeHtml(queryChunk)}  ${padCoordinate(
-        queryRange.last,
-      )}`,
+      `${padLabel("Query")} ${padCoordinate(queryIndex)}  ${escapeHtml(queryChunk)}  ${padCoordinate(queryRange.last)}`,
       `${padLabel("")} ${" ".repeat(coordinateWidth)}  ${escapeHtml(matchChunk)}`,
       `${padLabel("Sbjct")} ${padCoordinate(subjectIndex)}  ${escapeHtml(subjectChunk)}  ${padCoordinate(
         subjectRange.last,
