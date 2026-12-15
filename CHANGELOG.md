@@ -39,7 +39,6 @@ Initial release of genomic-medicine-sweden/metaval, created with the [nf-core](h
 - Fixed stored XSS in the static HTML report: Jinja2 autoescaping was silently disabled because `select_autoescape` only recognizes `.html`/`.xml` template filenames, not `report.html.j2`. The environment now always escapes output.
 - `bin/extractdiamondreads.py`: harden DIAMOND TSV parsing against blank or malformed lines. Blank lines are skipped; a short or malformed line now logs a clear error and exits with status 1 instead of crashing with an uncaught `IndexError`/`ValueError`.
 
-
 ### `Dependencies`
 
 ### `Deprecated`
