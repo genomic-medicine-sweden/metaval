@@ -20,7 +20,8 @@ workflow BLAST {
 
     ch_blastn_filtered = channel.empty()
     ch_blastx_filtered = channel.empty()
-    blast_header = file("${projectDir}/assets/blast_outfmt10_header.txt", checkIfExists: true)
+    blastn_header = file("${projectDir}/assets/blastn_outfmt10_header.txt", checkIfExists: true)
+    blastx_header = file("${projectDir}/assets/blastx_header.txt", checkIfExists: true)
 
     // BLASTN
     if ( !params.skip_blastn ) {
@@ -39,7 +40,7 @@ workflow BLAST {
 
         // Filter BLASTN hits
         ch_blastn_hits = BLAST_BLASTN.out.txt.filter { _meta, blastn_hits -> blastn_hits.size() >0 }
-        FILTER_BLASTN ( ch_blastn_hits, blast_header )
+        FILTER_BLASTN ( ch_blastn_hits, blastn_header )
         ch_blastn_filtered = ch_blastn_filtered.mix( FILTER_BLASTN.out.filtered_blast )
         // Extract unique taxids from BLASTN hit results
         ch_blastn_hits_taxid = FILTER_BLASTN.out.filtered_blast
@@ -67,17 +68,20 @@ workflow BLAST {
         // Filter out blastx if meta.tools is "diamond"
         ch_query_for_blastx = query.filter { meta, _fasta -> meta.tool != 'diamond' }
 
+        // Convert the BLASTX header into output columns for DIAMOND --outfmt 6
+        blastx_columns = blastx_header.text.trim().split(/\s+/).join(' ')
+
         // BLASTX:DIAMOND
         DIAMOND_BLASTX (
             ch_query_for_blastx,
             ch_blastx_db,
             'txt',
-            'qseqid staxids sscinames pident qlen length mismatch gapopen qstart qend sstart send evalue bitscore sseqid qseq sseq'
+            blastx_columns
         )
 
         // Filter BLASTX hits
         ch_blastx_hits = DIAMOND_BLASTX.out.txt.filter { _meta, blastx_hits -> blastx_hits.size() > 0 }
-        FILTER_BLASTX ( ch_blastx_hits, blast_header )
+        FILTER_BLASTX ( ch_blastx_hits, blastx_header )
         ch_blastx_filtered = ch_blastx_filtered.mix( FILTER_BLASTX.out.filtered_blast)
         // Extract unique taxids from BLASTX hit results
         ch_blastx_hits_taxid = FILTER_BLASTX.out.filtered_blast

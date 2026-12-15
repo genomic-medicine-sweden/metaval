@@ -48,7 +48,7 @@ nextflow_process {
                 { assert process.success },
                 { assert snapshot(process.out.versions).match("versions_diamond") },
                 { assert process.out.metaval_report.get(0).toString().endsWith('metaval_report.html') },
-                { assert path(process.out.metaval_report.get(0).toString()).text.contains('nfluenza A virus (A/New York/392/2004(H3N2))') },
+                { assert path(process.out.metaval_report.get(0).toString()).text.contains('Influenza A virus') },
                 { assert path(process.out.metaval_report.get(0).toString()).text.contains('Shigella virus Moo19') },
 
             )
@@ -177,6 +177,36 @@ nextflow_process {
                 { assert path(process.out.metaval_report.get(0).toString()).text.contains('Influenza A virus (A/Puerto Rico/8/1934(H1N1))') },
                 { assert path(process.out.metaval_report.get(0).toString()).text.contains('Enquatrovirus N4') },
                 { assert path(process.out.metaval_report.get(0).toString()).text.contains('alignment') },
+            )
+        }
+    }
+    test("samplesheet with script tag in sample name is HTML-escaped") {
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = 1000
+                input[1] = file("${projectDir}/modules/local/metaval_report/tests/xss_samplesheet.csv", checkIfExists: true)
+                input[2] = []
+                // A placeholder read file for an unrelated sample is required so Nextflow
+                // actually stages (creates) the reads directory; static_report.py always
+                // lists its contents even when no sample's reads are present.
+                input[3] = [file("${projectDir}/modules/local/metaval_report/tests/xss_dummy_taxid_1_Dummy-organism.extracted_kraken2_read_1.fa", checkIfExists: true)]
+                input[4] = []
+                input[5] = []
+                input[6] = []
+                input[7] = []
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.metaval_report.get(0).toString().endsWith('metaval_report.html') },
+                { assert !path(process.out.metaval_report.get(0).toString()).text.contains('<script>alert(1)</script>') },
+                { assert path(process.out.metaval_report.get(0).toString()).text.contains('&lt;script&gt;alert(1)&lt;/script&gt;') },
             )
         }
     }

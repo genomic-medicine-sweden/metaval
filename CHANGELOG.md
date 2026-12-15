@@ -3,17 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
-
-### `Fixed`
-
-- `bin/extractdiamondreads.py`: harden DIAMOND TSV parsing against blank or malformed lines. Blank lines are skipped; a short or malformed line now logs a clear error and exits with status 1 instead of crashing with an uncaught `IndexError`/`ValueError`.
-
-### `Added`
-
-- nf-test coverage for the `EXTRACTDIAMONDREADS` process (`modules/local/extractdiamondreads/tests/main.nf.test`), including a regression test asserting the process now fails with exit status 1 on a malformed DIAMOND TSV line.
-
-## v1.0.0 - [2026-11-02]
+## v1.0.0 - [2026-12-16]
 
 Initial release of genomic-medicine-sweden/metaval, created with the [nf-core](https://nf-co.re/) template.
 
@@ -26,6 +16,7 @@ Initial release of genomic-medicine-sweden/metaval, created with the [nf-core](h
 - Extract DIAMOND reads
 - De novo assembly
 - Subset reads for large files before BLAST
+- Subset sequences for contigs/scaffolds before BLAST
 - BLASTn and BLASTx
 - Mapping
 - Consensus
@@ -38,12 +29,16 @@ Initial release of genomic-medicine-sweden/metaval, created with the [nf-core](h
 - Add features for depth and coverage estimation
 - Generate a static report
 - nf-test
+- nf-test coverage for the `EXTRACTDIAMONDREADS` process (`modules/local/extractdiamondreads/tests/main.nf.test`), including a regression test asserting the process now fails with exit status 1 on a malformed DIAMOND TSV line.
 
 ### `Fixed`
 
 - Removed stale `patch` references for `blast/blastn` and `seqkit/fq2fa` in `modules.json`
 - Fixed bowtie2 / minimap2 BAM globs in `tests/default.nf.test` to specific subpaths so each assertion only sees its own outputs
 - Removed redundant `[taxid: meta.taxid]` re-merge in `subworkflows/local/taxid_reads/main.nf`
+- Fixed stored XSS in the static HTML report: Jinja2 autoescaping was silently disabled because `select_autoescape` only recognizes `.html`/`.xml` template filenames, not `report.html.j2`. The environment now always escapes output.
+- `bin/extractdiamondreads.py`: harden DIAMOND TSV parsing against blank or malformed lines. Blank lines are skipped; a short or malformed line now logs a clear error and exits with status 1 instead of crashing with an uncaught `IndexError`/`ValueError`.
+
 
 ### `Dependencies`
 
