@@ -10,7 +10,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a static HTML metaval report from a samplesheet.")
@@ -625,7 +625,10 @@ def build_html(
     )
     environment = Environment(
         loader=FileSystemLoader(REPORT_TEMPLATE.parent),
-        autoescape=select_autoescape(["html", "xml"]),
+        # REPORT_TEMPLATE ends in ".j2", which select_autoescape's
+        # extension-based sniffing never matches, so always escape instead
+        # of relying on the filename to avoid silently disabling autoescape.
+        autoescape=True,
         trim_blocks=True,
         lstrip_blocks=True,
     )
