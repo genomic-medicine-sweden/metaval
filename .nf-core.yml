@@ -32,11 +32,10 @@ nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: LilyAnderssonLee
-  description: nf-core/taxprofiler post processing; verification of classification
-    results;
+  description: nf-core/taxprofiler post processing; verification of classification results;
   force: false
   is_nfcore: false
   name: metaval
   org: genomic-medicine-sweden
   outdir: .
-  version: 1.0.0
+  version: 1.1.0dev

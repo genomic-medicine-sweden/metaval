@@ -896,7 +896,7 @@
                     "untar": 1.34
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/metaval": "v1.0.0"
+                    "genomic-medicine-sweden/metaval": "v1.1.0dev"
                 }
             }
         ],
