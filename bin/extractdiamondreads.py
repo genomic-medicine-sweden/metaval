@@ -1,7 +1,12 @@
 #!/usr/bin/env python
 
 import argparse
+import logging
 import subprocess
+import sys
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+logger = logging.getLogger(__name__)
 
 def parse_args(args=None):
     Description = "Extract reads of specified taxonomic ID from the output of DIAMOND/blastx classification."
@@ -20,10 +25,29 @@ def extract_reads_by_taxid(tsv_path, taxid, evalue, fastq_paths, single_end, pre
 
     # Step 1: Filter the DIAMOND tsv file and collect read IDs by taxid and e-value threshold
     with open(tsv_path, 'r') as tsv, open(read_id_file, 'w') as out:
-        for line in tsv:
-            parts = line.strip().split('\t')
+        for line_number, line in enumerate(tsv, start=1):
+            line = line.strip()
+            if not line:
+                continue
+
+            parts = line.split('\t')
+            if len(parts) < 3:
+                logger.error(
+                    "Malformed line %d in %s: expected at least 3 fields, got %d",
+                    line_number, tsv_path, len(parts)
+                )
+                sys.exit(1)
+
             current_taxid = parts[1]
-            current_evalue = float(parts[2])
+            try:
+                current_evalue = float(parts[2])
+            except ValueError:
+                logger.error(
+                    "Malformed line %d in %s: could not parse e-value '%s' as a float",
+                    line_number, tsv_path, parts[2]
+                )
+                sys.exit(1)
+
             if current_taxid == taxid and current_evalue < evalue:
                 out.write(parts[0] + "\n")
 
