@@ -1,0 +1,26 @@
+{
+    "versions_diamond": {
+        "content": null,
+        "timestamp": "2026-11-30T15:31:48.568791308",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "versions_all_classifiers": {
+        "content": null,
+        "timestamp": "2026-11-30T15:32:14.672750432",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "versions_kraken2": {
+        "content": null,
+        "timestamp": "2026-11-30T15:31:59.662640921",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
